@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aurora Skin</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+
+  <body>
+    <div
+      class="col-md-12 mt-4 mb-2 mb-md-auto d-flex flex-wrap align-items-center justify-content-center"
+    >
+      <a
+        href="/home"
+        class="d-inline-flex link-body-emphasis text-decoration-none"
+      >
+        <img
+          src="/images/logo_aurora.png"
+          alt=""
+          style="height: 150px; padding: 0"
+        />
+      </a>
+    </div>
+
+    <div class="container">
+      <header
+        class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-between pt-3 mb-4"
+      >
+        <ul class="nav col-12 col-md-auto mb-2 justify-content-center mb-md-0">
+          <li>
+            <a href="/usuario" class="nav-link px-2 links-inicio"
+              >Olá, Maria da Silva</a
+            >
+          </li>
+        </ul>
+
+        <div class="col-md-2 text-end">
+          <a href="/logout" class="btn btn-outline-secondary me-2 btn-logout">Logout</a>
+        </div>
+      </header>
+    </div>
+
+    <div class="col-md-2 d-flex justify-content-center mx-auto">
+      <a href="/" class="btn btn-primary w-100 mt-2 me-4 ms-4">Área do Administrador</a>
+    </div>
+
+    <!-- espaço para mostrar os dados do usuário -->
+
+    <div class="container">
+      <div class="container mt-4">
+        <div class="usuarios-container">
+          <div class="card shadow-sm mb-4 border border-2 custom-border">
+            <div class="card-body">
+
+              <div class="d-flex justify-content-center">
+                <button type="button" class="btn btn-link p-0 mb-2" onclick="toggleDetails(this, 'demo')">Expandir</button>
+              </div>
+
+              <h2 class="card-title text-secondary">
+                Nome completo:
+                <span class="text-dark">Maria da Silva</span>
+              </h2>
+
+              <h3 class="text-secondary">
+                Data de nascimento:
+                <span class="text-dark">15/08/1990</span>
+              </h3>
+
+              <h3 class="text-secondary">
+                Celular:
+                <span class="text-dark">(11) 91234-5678</span>
+              </h3>
+
+              <h3 class="text-secondary">
+                Email:
+                <span class="text-dark">maria.silva@email.com</span>
+              </h3>
+
+
+              <div class="dadosExpansiveis">
+                <div id="details-demo" class="d-none">
+                  <h3 class="text-secondary">
+                    Profissão:
+                    <span class="text-dark">Engenheira</span>
+                  </h3>
+                  <h3 class="text-secondary">
+                    Endereço:
+                    <span class="text-dark">Rua Exemplo, 123 - São Paulo/SP</span>
+                  </h3>
+                  <h3 class="text-secondary">
+                    Já fez ou faz uso de algum produto para tratamento capilar?
+                    <span class="text-dark capitalize-first">Sim | Shampoo Antiqueda</span>
+                  </h3>
+                  <h3 class="text-secondary">
+                    Com qual frequência lava os cabelos?
+                    <span class="text-dark capitalize-first">Diariamente</span>
+                  </h3>
+                  <h3 class="text-secondary">
+                    Está com queda capilar e sentindo os fios cada vez mais finos?
+                    <span class="text-dark capitalize-first">Não</span>
+                  </h3>
+                  <h3 class="text-secondary">
+                    Tem origem hereditária?
+                    <span class="text-dark capitalize-first">Sim</span>
+                  </h3>
+                  <h3 class="text-secondary">
+                    Tipo de cabelo:
+                    <span class="text-dark capitalize-first">Ondulado</span>
+                  </h3>
+                  <h3 class="text-secondary">
+                    Saudável / Coceira / Caspa / Queda?
+                    <span class="text-dark capitalize-first">Saudável</span>
+                  </h3>
+                  <h3 class="text-secondary">
+                    Normal / Oleoso / Seco:
+                    <span class="text-dark capitalize-first">Normal</span>
+                  </h3>
+                  <h3 class="text-secondary">
+                    Tem alergia a algum cosmético?
+                    <span class="text-dark capitalize-first">Não</span>
+                  </h3>
+                  <h3 class="text-secondary">
+                    Rotina com os cabelos:
+                    <span class="text-dark">Lava e hidrata semanalmente</span>
+                  </h3>
+                  <h3 class="text-secondary">
+                    Tem alergia a algum medicamento?
+                    <span class="text-dark capitalize-first">Não</span>
+                  </h3>
+                  <h3 class="text-secondary">
+                    Faz uso de algum medicamento? Qual frequência?
+                    <span class="text-dark capitalize-first">Não</span>
+                  </h3>
+                  <h3 class="text-secondary">
+                    Tem algum problema cardíaco?
+                    <span class="text-dark capitalize-first">Não</span>
+                  </h3>
+                  <h3 class="text-secondary">
+                    Trombose / Prótese / Placas / Marca-passo ?
+                    <span class="text-dark capitalize-first">Não</span>
+                  </h3>
+                  <h3 class="text-secondary">
+                    Passou por alguma cirurgia recente?
+                    <span class="text-dark capitalize-first">Não</span>
+                  </h3>
+                  <h3 class="text-secondary">
+                    Possui alguma condição auto imune?
+                    <span class="text-dark capitalize-first">Não</span>
+                  </h3>
+                  <h3 class="text-secondary">
+                    Costuma se estressar muito durante o dia?
+                    <span class="text-dark capitalize-first">Às vezes</span>
+                  </h3>
+                  <h3 class="text-secondary">
+                    Tem feito alguma dieta com restrições alimentares?
+                    <span class="text-dark capitalize-first">Não</span>
+                  </h3>
+                </div>
+              </div>
+
+              <div class="d-flex justify-content-center">
+                <a href="#" class="btn btn-success w-50 mt-2 me-4 ms-4 disabled">Atualizar dados</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="mt-4">
+        <h3 class="text-secondary">Diário do Tratamento:</h3>
+        <!-- Modal de edição do diário -->
+        <div
+          class="modal fade"
+          id="editDiarioModal"
+          tabindex="-1"
+          aria-labelledby="editDiarioModalLabel"
+          aria-hidden="true"
+        >
+          <div class="modal-dialog">
+            <form
+              id="editDiarioForm"
+              action="/usuario/diario/edit"
+              method="POST"
+              class="modal-content"
+            >
+              <div class="modal-header">
+                <h5 class="modal-title" id="editDiarioModalLabel">Editar</h5>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="modal"
+                  aria-label="Fechar"
+                ></button>
+              </div>
+              <div class="modal-body">
+                <input type="hidden" name="userId" id="editUserId" />
+                <input type="hidden" name="entryIndex" id="editEntryIndex" />
+                <textarea
+                  class="form-control mb-2"
+                  name="texto"
+                  id="editTexto"
+                  rows="3"
+                ></textarea>
+              </div>
+              <div class="modal-footer">
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  data-bs-dismiss="modal"
+                >
+                  Cancelar
+                </button>
+                <button type="submit" class="btn btn-primary">
+                  Salvar edição
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+        <div class="mb-3" style="max-height: 200px; overflow-y: auto">
+          <div class="border rounded p-2 mb-2 bg-light position-relative">
+            <small class="text-muted">27/11/2025</small>
+            <p class="mb-0">Primeira consulta realizada. Início do tratamento capilar.</p>
+          </div>
+          <div class="border rounded p-2 mb-2 bg-light position-relative">
+            <small class="text-muted">04/12/2025</small>
+            <p class="mb-0">Relato de melhora na textura dos fios.</p>
+          </div>
+        </div>
+        <div class="alert alert-info">Para demonstração: diário de tratamento estático.</div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      document.querySelectorAll(".capitalize-first").forEach((element) => {
+        const text = element.textContent.trim();
+        if (text) {
+          element.textContent =
+            text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
+        }
+      });
+
+      function confirmDelete(userId) {
+        const confirmation = confirm(
+          "Você realmente deseja excluir esse usuário?"
+        );
+        if (confirmation) {
+          document.getElementById(`deleteForm-${userId}`).submit();
+        } else {
+          window.location.reload();
+        }
+      }
+
+      function toggleDetails(button, userId) {
+        const details = document.getElementById(`details-${userId}`);
+
+        if (details.classList.contains("d-none")) {
+          details.classList.remove("d-none");
+          button.textContent = "Recolher";
+        } else {
+          details.classList.add("d-none");
+          button.textContent = "Expandir";
+        }
+      }
+
+      // Função editarEntrada desabilitada na demo
+    </script>
+  </body>
+</html>

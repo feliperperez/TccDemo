@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Formulário de Avaliação Capilar</title>
+    <link rel="stylesheet" href="/css/styleAnamnese.css" />
+    <link
+      href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <div class="container mt-3">
+      <h2>Edição de Formulário</h2>
+      <form action="/updateUser" method="POST">
+        <input type="hidden" name="id" value="<%= user._id %>" />
+        <div class="form-row">
+          <div class="form-group col-md-6">
+            <label for="nomeCompleto">Nome completo:</label>
+            <input
+              type="text"
+              class="form-control"
+              id="nomeCompleto"
+              name="nomeCompleto"
+              value="<%= user.nomeCompleto %>"
+              required
+            />
+          </div>
+          <div class="form-group col-md-2">
+            <label for="dataNascimento">Data de nascimento:</label>
+            <input
+              type="date"
+              class="form-control"
+              id="dataNascimento"
+              name="dataNascimento"
+              value="<%= new Date(user.dataNascimento).toISOString().split('T')[0] %>"
+              required
+            />
+          </div>
+          <div class="form-group col-md-4">
+            <label for="celular">Celular:</label>
+            <input
+              type="tel"
+              class="form-control"
+              id="celular"
+              name="celular"
+              value="<%= user.celular %>"
+              required
+            />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group col-md-4">
+            <label for="email">E-mail:</label>
+            <input
+              type="email"
+              class="form-control"
+              id="email"
+              name="email"
+              value="<%= user.email %>"
+              required
+            />
+          </div>
+          <div class="form-group col-md-3">
+            <label for="profissao">Profissão:</label>
+            <input
+              type="text"
+              class="form-control"
+              id="profissao"
+              name="profissao"
+              value="<%= user.profissao %>"
+              required
+            />
+          </div>
+          <div class="form-group col-md-5">
+            <label for="endereco">Endereço:</label>
+            <input
+              type="text"
+              class="form-control"
+              id="endereco"
+              name="endereco"
+              value="<%= user.endereco %>"
+              required
+            />
+          </div>
+        </div>
+
+        <h4>Cabelos:</h4>
+
+        <div class="form-group">
+          <label
+            >Já fez ou faz uso de algum produto para tratamento capilar?</label
+          ><br />
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio"
+            name="tratamentoCapilar" id="tratamentoCapilarSim" value="sim" <%=
+            user.tratamentoCapilar === 'sim' ? 'checked' : '' %> />
+            <label class="form-check-label" for="tratamentoCapilarSim"
+              >Sim</label
+            >
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio"
+            name="tratamentoCapilar" id="tratamentoCapilarNao" value="não" <%=
+            user.tratamentoCapilar === 'não' ? 'checked' : '' %> />
+            <label class="form-check-label" for="tratamentoCapilarNao"
+              >Não</label
+            >
+          </div>
+          <input
+            type="text"
+            class="form-control conditional-input"
+            id="tratamentoCapilarTexto"
+            name="tratamentoCapilarTexto"
+            placeholder="Descreva os produtos..."
+            value="<%= user.tratamentoCapilarTexto %>"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Com qual frequência lava os cabelos?</label><br />
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="frequenciaLavar"
+            id="frequencia1" value="1 vez ao dia" <%= user.frequenciaLavar ===
+            '1 vez ao dia' ? 'checked' : '' %> />
+            <label class="form-check-label" for="frequencia1"
+              >1 vez ao dia</label
+            >
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="frequenciaLavar"
+            id="frequencia2" value="2 vezes ao dia" <%= user.frequenciaLavar ===
+            '2 vezes ao dia' ? 'checked' : '' %> />
+            <label class="form-check-label" for="frequencia2"
+              >2 vezes ao dia</label
+            >
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="frequenciaLavar"
+            id="frequencia3" value="dias alternados" <%= user.frequenciaLavar
+            === 'dias alternados' ? 'checked' : '' %> />
+            <label class="form-check-label" for="frequencia3"
+              >Dias alternados</label
+            >
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="frequenciaLavar"
+            id="frequenciaOutro" value="outro" <%= user.frequenciaLavar ===
+            'outro' ? 'checked' : '' %> />
+            <label class="form-check-label" for="frequenciaOutro">Outro</label>
+          </div>
+          <input
+            type="text"
+            class="form-control conditional-input"
+            id="frequenciaLavarTexto"
+            name="frequenciaLavarTexto"
+            placeholder="Descreva a frequência..."
+            value="<%= user.frequenciaLavarTexto %>"
+          />
+        </div>
+
+        <div class="form-group">
+          <label
+            >Está com queda capilar e sentindo os fios cada vez mais
+            finos?</label
+          ><br />
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="quedaCapilar"
+            id="quedaCapilarSim" value="sim" <%= user.quedaCapilar === 'sim' ?
+            'checked' : '' %> />
+            <label class="form-check-label" for="quedaCapilarSim">Sim</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="quedaCapilar"
+            id="quedaCapilarNao" value="não" <%= user.quedaCapilar === 'não' ?
+            'checked' : '' %> />
+            <label class="form-check-label" for="quedaCapilarNao">Não</label>
+          </div>
+          <input
+            type="text"
+            class="form-control conditional-input"
+            id="quedaCapilarTexto"
+            name="quedaCapilarTexto"
+            placeholder="Descreva o tempo..."
+            value="<%= user.quedaCapilarTexto %>"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="origemHereditaria"
+            >Sua queda pode ter origem hereditária? Pai, mãe, avós...</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            id="origemHereditaria"
+            name="origemHereditaria"
+            value="<%= user.origemHereditaria %>"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Você considera seus cabelos:</label><br />
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="tipoCabelo"
+            id="cabelosGrossos" value="grossos" <%= user.tipoCabelo ===
+            'grossos' ? 'checked' : '' %> />
+            <label class="form-check-label" for="cabelosGrossos">Grossos</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="tipoCabelo"
+            id="cabelosMedios" value="medios" <%= user.tipoCabelo === 'medios' ?
+            'checked' : '' %> />
+            <label class="form-check-label" for="cabelosMedios">Médios</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="tipoCabelo"
+            id="cabelosFinos" value="finos" <%= user.tipoCabelo === 'finos' ?
+            'checked' : '' %> />
+            <label class="form-check-label" for="cabelosFinos">Finos</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Saudável, com coceira, com caspa, com queda?</label><br />
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="condicaoCabelo"
+            id="cabeloSaudavel" value="saudável" <%= user.condicaoCabelo ===
+            'saudável' ? 'checked' : '' %> />
+            <label class="form-check-label" for="cabeloSaudavel"
+              >Saudável</label
+            >
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="condicaoCabelo"
+            id="cabeloCoceira" value="coceira" <%= user.condicaoCabelo ===
+            'coceira' ? 'checked' : '' %> />
+            <label class="form-check-label" for="cabeloCoceira"
+              >Com coceira</label
+            >
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="condicaoCabelo"
+            id="cabeloCaspa" value="caspa" <%= user.condicaoCabelo === 'caspa' ?
+            'checked' : '' %> />
+            <label class="form-check-label" for="cabeloCaspa">Com caspa</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="condicaoCabelo"
+            id="cabeloQueda" value="queda" <%= user.condicaoCabelo === 'queda' ?
+            'checked' : '' %> />
+            <label class="form-check-label" for="cabeloQueda">Com queda</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="condicaoCabelo"
+            id="cabeloOutro" value="outro" <%= user.condicaoCabelo === 'outro' ?
+            'checked' : '' %> />
+            <label class="form-check-label" for="cabeloOutro">Outro</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Normal, oleoso ou seco?</label><br />
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="tipoOleosidade"
+            id="oleosidadeNormal" value="normal" <%= user.tipoOleosidade ===
+            'normal' ? 'checked' : '' %> />
+            <label class="form-check-label" for="oleosidadeNormal"
+              >Normal</label
+            >
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="tipoOleosidade"
+            id="oleosidadeOleoso" value="oleoso" <%= user.tipoOleosidade ===
+            'oleoso' ? 'checked' : '' %> />
+            <label class="form-check-label" for="oleosidadeOleoso"
+              >Oleoso</label
+            >
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="tipoOleosidade"
+            id="oleosidadeSeco" value="seco" <%= user.tipoOleosidade === 'seco'
+            ? 'checked' : '' %> />
+            <label class="form-check-label" for="oleosidadeSeco">Seco</label>
+          </div>
+        </div>
+
+        <h4>Saúde:</h4>
+
+        <div class="form-group">
+          <label>Tem alergia a algum cosmético?</label><br />
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="alergiaCosmetico"
+            id="alergiaCosmeticoSim" value="sim" <%= user.alergiaCosmetico ===
+            'sim' ? 'checked' : '' %> />
+            <label class="form-check-label" for="alergiaCosmeticoSim"
+              >Sim</label
+            >
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="alergiaCosmetico"
+            id="alergiaCosmeticoNao" value="não" <%= user.alergiaCosmetico ===
+            'não' ? 'checked' : '' %> />
+            <label class="form-check-label" for="alergiaCosmeticoNao"
+              >Não</label
+            >
+          </div>
+          <input
+            type="text"
+            class="form-control conditional-input"
+            id="alergiaCosmeticoTexto"
+            name="alergiaCosmeticoTexto"
+            placeholder="Descreva as alergias..."
+            value="<%= user.alergiaCosmeticoTexto %>"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="rotinaCabelos"
+            >Me conta um pouco sobre a sua rotina com os cabelos...</label
+          >
+          <!-- prettier-ignore -->
+          <textarea
+            class="form-control"
+            id="rotinaCabelos"
+            name="rotinaCabelos"
+            rows="3"
+          ><%= user.rotinaCabelos %></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Tem alergia a algum medicamento?</label><br />
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio"
+            name="alergiaMedicamento" id="alergiaMedicamentoSim" value="sim" <%=
+            user.alergiaMedicamento === 'sim' ? 'checked' : '' %> />
+            <label class="form-check-label" for="alergiaMedicamentoSim"
+              >Sim</label
+            >
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio"
+            name="alergiaMedicamento" id="alergiaMedicamentoNao" value="não" <%=
+            user.alergiaMedicamento === 'não' ? 'checked' : '' %> />
+            <label class="form-check-label" for="alergiaMedicamentoNao"
+              >Não</label
+            >
+          </div>
+          <input
+            type="text"
+            class="form-control conditional-input"
+            id="alergiaMedicamentoTexto"
+            name="alergiaMedicamentoTexto"
+            placeholder="Descreva as alergias..."
+            value="<%= user.alergiaMedicamentoTexto %>"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Faz uso de algum medicamento? Qual frequência?</label><br />
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="usoMedicamento"
+            id="usoMedicamentoSim" value="sim" <%= user.usoMedicamento === 'sim'
+            ? 'checked' : '' %> />
+            <label class="form-check-label" for="usoMedicamentoSim">Sim</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="usoMedicamento"
+            id="usoMedicamentoNao" value="não" <%= user.usoMedicamento === 'não'
+            ? 'checked' : '' %> />
+            <label class="form-check-label" for="usoMedicamentoNao">Não</label>
+          </div>
+          <input
+            type="text"
+            class="form-control conditional-input"
+            id="usoMedicamentoTexto"
+            name="usoMedicamentoTexto"
+            placeholder="Descreva os medicamentos e a frequência..."
+            value="<%= user.usoMedicamentoTexto %>"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Tem algum problema cardíaco?</label><br />
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio"
+            name="problemasCardiacos" id="problemaCardiacoSim" value="sim" <%=
+            user.problemasCardiacos === 'sim' ? 'checked' : '' %> />
+            <label class="form-check-label" for="problemaCardiacoSim"
+              >Sim</label
+            >
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio"
+            name="problemasCardiacos" id="problemaCardiacoSim" value="não" <%=
+            user.problemasCardiacos === 'não' ? 'checked' : '' %> />
+            <label class="form-check-label" for="problemaCardiacoNao"
+              >Não</label
+            >
+          </div>
+          <input
+            type="text"
+            class="form-control conditional-input"
+            id="problemasCardiacosTexto"
+            name="problemasCardiacosTexto"
+            placeholder="Descreva os problemas..."
+            value="<%= user.problemasCardiacosTexto %>"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Trombose? Prótese? Placas? Pinos? Marca-passo?</label><br />
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="condicoesMedicas"
+            id="condicoesMedicasSim" value="sim" <%= user.condicoesMedicas ===
+            'sim' ? 'checked' : '' %> />
+            <label class="form-check-label" for="condicoesMedicasSim"
+              >Sim</label
+            >
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="condicoesMedicas"
+            id="condicoesMedicasNao" value="não" <%= user.condicoesMedicas ===
+            'não' ? 'checked' : '' %> />
+            <label class="form-check-label" for="condicoesMedicasNao"
+              >Não</label
+            >
+          </div>
+          <input
+            type="text"
+            class="form-control conditional-input"
+            id="condicoesMedicasTexto"
+            name="condicoesMedicasTexto"
+            placeholder="Descreva..."
+            value="<%= user.condicoesMedicasTexto %>"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Passou por alguma cirurgia recente?</label><br />
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="cirurgiaRecente"
+            id="cirurgiaRecenteSim" value="sim" <%= user.cirurgiaRecente ===
+            'sim' ? 'checked' : '' %> />
+            <label class="form-check-label" for="cirurgiaRecenteSim">Sim</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="cirurgiaRecente"
+            id="cirurgiaRecenteNao" value="não" <%= user.cirurgiaRecente ===
+            'não' ? 'checked' : '' %> />
+            <label class="form-check-label" for="cirurgiaRecenteNao">Não</label>
+          </div>
+          <input
+            type="text"
+            class="form-control conditional-input"
+            id="cirurgiaRecenteTexto"
+            name="cirurgiaRecenteTexto"
+            placeholder="Qual?"
+            value="<%= user.cirurgiaRecenteTexto %>"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Alguma condição auto imune?</label><br />
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio"
+            name="condicaoAutoImune" id="condicaoAutoImuneSim" value="sim" <%=
+            user.condicaoAutoImune === 'sim' ? 'checked' : '' %> />
+            <label class="form-check-label" for="condicaoAutoImuneSim"
+              >Sim</label
+            >
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio"
+            name="condicaoAutoImune" id="condicaoAutoImuneNao" value="não" <%=
+            user.condicaoAutoImune === 'não' ? 'checked' : '' %> />
+            <label class="form-check-label" for="condicaoAutoImuneNao"
+              >Não</label
+            >
+          </div>
+          <input
+            type="text"
+            class="form-control conditional-input"
+            id="condicaoAutoImuneTexto"
+            name="condicaoAutoImuneTexto"
+            placeholder="Descreva a condição..."
+            value="<%= user.condicaoAutoImuneTexto %>"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Costuma se estressar muito durante o dia?</label><br />
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="estresse"
+            id="estresseSim" value="sim" <%= user.estresse === 'sim' ? 'checked'
+            : '' %> />
+            <label class="form-check-label" for="estresseSim">Sim</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="estresse"
+            id="estresseNao" value="não" <%= user.estresse === 'não' ? 'checked'
+            : '' %> />
+            <label class="form-check-label" for="estresseNao">Não</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Tem feito alguma dieta com restrições alimentares?</label
+          ><br />
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="dietaRestrita"
+            id="dietaRestritaSim" value="sim" <%= user.dietaRestrita === 'sim' ?
+            'checked' : '' %> />
+            <label class="form-check-label" for="dietaRestritaSim">Sim</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="dietaRestrita"
+            id="dietaRestritaNao" value="não" <%= user.dietaRestrita === 'não' ?
+            'checked' : '' %> />
+            <label class="form-check-label" for="dietaRestritaNao">Não</label>
+          </div>
+        </div>
+
+        <div>
+          <button type="submit" class="btn btn-success mb-2">Salvar</button>
+          <a href="/listaUsuarios" class="btn btn-primary mb-2 ml-2">Voltar</a>
+        </div>
+      </form>
+    </div>
+
+    <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script> -->
+    <!-- <script src="/js/script.js"></script> -->
+    <!-- <script src="/js/retornarpdf.js"></script> -->
+  </body>
+</html>
