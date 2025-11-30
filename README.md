@@ -202,3 +202,6 @@ A aplicação segue o padrão MVC (Model-View-Controller):
 
 **Autores**: Leonardo Lessi, Rafael Jamil e André Felipe
 
+**VERSÃO DEMO**
+
+
